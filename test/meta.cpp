@@ -1,4 +1,4 @@
-#include "hp/meta/meta.hpp"
+#include "hp/core.hpp"
 #include <cassert>
 #include <string>
 #include <utility>

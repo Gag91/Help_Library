@@ -2,6 +2,8 @@
 #include <array>
 #include <optional>
 
+#define HP_KW
+
 using std::array;
 using std::nullopt;
 using std::optional;

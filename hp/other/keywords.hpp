@@ -189,6 +189,7 @@ namespace hp {
 
 } // namespace hp
 
+#ifdef HP_KW
 #define as ->*hp::as_impl{}->*new
 #define same_as ->*hp::same_as_impl{}->*new
 #define in ->*hp::in_impl{}->*
@@ -199,3 +200,4 @@ namespace hp {
 #define until ->*hp::until_impl{}->*
 #define unless(...) if (!(__VA_ARGS__))
 #define repeat_until ->*hp::repeat_until_impl{}->*
+#endif
