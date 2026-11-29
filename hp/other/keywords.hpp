@@ -1,4 +1,5 @@
-#pragma once
+#ifndef HP_KEYWORDS_HPP
+#define HP_KEYWORDS_HPP
 
 #include <algorithm>
 #include <array>
@@ -190,6 +191,7 @@ namespace hp {
     };
 
 } // namespace hp
+#endif
 
 #ifdef HP_KW
 #define as ->*hp::as_impl{}->*new
