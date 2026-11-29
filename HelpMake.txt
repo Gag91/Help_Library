@@ -3,7 +3,7 @@ Output: test.exe
 Compiler: g++
 
 InputFiles {
-    test/meta.cpp
+    test/keywords.cpp
 }
 
 Flags {
@@ -63,4 +63,10 @@ Config: meta {
     Test: true
     InputFiles: test/meta.cpp
     Output: meta-test.exe
+}
+
+Config: keywords {
+    Test: true
+    InputFiles: test/keywords.cpp
+    Output: keywords-test.exe
 }

@@ -11,6 +11,26 @@
 #include <type_traits>
 #include <utility>
 
+// ----- type_of x implementation
+struct type_of_impl {
+    template <class T>
+    consteval std::string_view operator->*(T &&) const noexcept {
+        return std::meta::display_string_of(^^std::remove_cvref_t<T>);
+    }
+};
+
+#define type_of type_of_impl{}->*
+
+// ----- nameof x implementation
+struct nameof_impl {
+    template <class T>
+    consteval std::string_view operator->*(T &&) const noexcept {
+        return std::meta::display_string_of(std::meta::identifier_of(^^std::remove_cvref_t<T>));
+    }
+};
+
+#define nameof nameof_impl{}->*
+
 // ----- typeof(x) implementation
 consteval std::meta::info typeof_impl(std::meta::info r) {
     return std::meta::is_type(r) ? std::meta::decay(r) : std::meta::decay(std::meta::type_of(r));
