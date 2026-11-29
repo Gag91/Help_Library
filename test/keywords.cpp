@@ -1,8 +1,8 @@
-#include "hp/other/keywords.hpp"
 #include <array>
 #include <optional>
 
 #define HP_KW
+#include "hp/other/keywords.hpp"
 
 using std::array;
 using std::nullopt;

@@ -1,3 +1,5 @@
+#pragma once
+
 #include "hp/string/string.hpp"
 
 #include <cctype>

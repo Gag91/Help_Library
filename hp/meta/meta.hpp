@@ -11,6 +11,7 @@
 #include <type_traits>
 #include <utility>
 
+#ifdef HP_KW_META
 // ----- type_of x implementation
 struct type_of_impl {
     template <class T>
@@ -30,7 +31,7 @@ struct nameof_impl {
 };
 
 #define nameof nameof_impl{}->*
-
+#endif
 // ----- typeof(x) implementation
 consteval std::meta::info typeof_impl(std::meta::info r) {
     return std::meta::is_type(r) ? std::meta::decay(r) : std::meta::decay(std::meta::type_of(r));

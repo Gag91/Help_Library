@@ -2,13 +2,11 @@
 
 #include "hp/math/make.hpp"
 
-namespace hp
-{
+namespace hp {
 
     // ----- Absolute value
     template <typename T>
-    [[nodiscard]] T abs(T a)
-    {
-        return hp::make::positive(a);
+    [[nodiscard]] T abs(T a) {
+        return hp::math::make::positive(a);
     }
 } // namespace hp
