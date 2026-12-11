@@ -133,6 +133,10 @@ namespace hp {
         }
 
         // ----- Size & Capacity
+        [[nodiscard]] constexpr std::size_t max_size() const noexcept {
+            return alloc_traits::max_size(alloc_);
+        }
+
         template <std::unsigned_integral Size = std::size_t>
         [[nodiscard]] constexpr Size size() const noexcept {
             return size_;
@@ -167,6 +171,43 @@ namespace hp {
             capacity_ = target;
         }
         constexpr void reserve(std::signed_integral auto) = delete;
+
+        constexpr void shrink_to_fit() {
+            if (capacity_ == size_) {
+                return;
+            }
+
+            if (size_ == 0) {
+                destroy_and_deallocate();
+                return;
+            }
+
+            const std::size_t old_size = size_;
+            T *new_data = nullptr;
+            std::size_t constructed = 0;
+
+            try {
+                new_data = alloc_traits::allocate(alloc_, old_size);
+                for (; constructed < old_size; ++constructed) {
+                    if constexpr (std::is_nothrow_move_constructible_v<T> || !std::is_copy_constructible_v<T>) {
+                        alloc_traits::construct(alloc_, new_data + constructed, std::move(data_[constructed]));
+                    } else {
+                        alloc_traits::construct(alloc_, new_data + constructed, data_[constructed]);
+                    }
+                }
+            } catch (...) {
+                if (new_data) {
+                    destroy_elements(new_data, new_data + constructed);
+                    alloc_traits::deallocate(alloc_, new_data, old_size);
+                }
+                return;
+            }
+
+            destroy_and_deallocate();
+            data_ = new_data;
+            size_ = old_size;
+            capacity_ = old_size;
+        }
 
         // ----- Element Access
         [[nodiscard]] constexpr T &operator[](std::unsigned_integral auto i) noexcept {
@@ -272,6 +313,13 @@ namespace hp {
         }
         constexpr T &push_back(T &&value) {
             return emplace_back(std::move(value));
+        }
+
+        constexpr void pop_back() noexcept {
+            if (size_ > 0) {
+                --size_;
+                alloc_traits::destroy(alloc_, data_ + size_);
+            }
         }
 
         template <std::ranges::input_range R>
