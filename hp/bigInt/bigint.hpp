@@ -706,10 +706,11 @@ namespace hp {
         return BigInt(num) ^ other;
     }
 
-    template <>
-    struct std::formatter<BigInt> : std::formatter<std::string> {
-        auto format(const BigInt &value, auto &ctx) const {
-            return std::formatter<std::string>::format(value.toString(), ctx);
-        }
-    };
 } // namespace hp
+
+template <>
+struct std::formatter<hp::BigInt> : std::formatter<std::string> {
+    auto format(const hp::BigInt &value, auto &ctx) const {
+        return std::formatter<std::string>::format(value.toString(), ctx);
+    }
+};
