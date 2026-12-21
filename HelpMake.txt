@@ -2,71 +2,30 @@ Version: std=c++26
 Output: test.exe
 Compiler: g++
 
-InputFiles {
-    test/keywords.cpp
-}
-
 Flags {
     -lstdc++exp
     -freflection
 }
 
-Includes {
-    .
+Includes: .
+
+For: file in test/*.cpp {
+    Config: ${file} {
+        Test: true
+        InputFiles: test/${file}
+        Output: build/${file}-test
+    }
 }
 
-Config: print {
-    Test: true
-    InputFiles: test/print.cpp
-    Output: print-test.exe
-
+Config: hp {
+    Kind: static
+    InputFiles: src/hp.cpp
+    Output: hp
 }
 
-Config: cout {
-    Test: true
-    InputFiles: test/cout.cpp
-    Output: cout-test.exe
-    
+Config: hp-test {
+    Depends: hp
+    InputFiles: test/hp-test.cpp
+    Output: hp
 }
 
-Config: file {
-    Test: true
-    InputFiles: test/file.cpp
-    Output: file-test.exe
-}
-
-Config: unit {
-    Test: true
-    InputFiles: test/unit_tests.cpp
-    Output: unit-test.exe
-}
-
-Config: string {
-    Test: true
-    InputFiles: test/string.cpp
-    Output: string-test.exe
-}
-
-Config: array {
-    Test: true
-    InputFiles: test/array.cpp
-    Output: array-test.exe
-}
-
-Config: vector {
-    Test: true
-    InputFiles: test/vector.cpp
-    Output: vector-test.exe
-}
-
-Config: meta {
-    Test: true
-    InputFiles: test/meta.cpp
-    Output: meta-test.exe
-}
-
-Config: keywords {
-    Test: true
-    InputFiles: test/keywords.cpp
-    Output: keywords-test.exe
-}

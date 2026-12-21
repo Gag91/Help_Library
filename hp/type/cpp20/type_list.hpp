@@ -8,7 +8,7 @@
 #include <type_traits>
 #include <utility>
 
-namespace hp {
+namespace hp_cpp20 {
 
     template <typename... Ts>
     struct type_list;
