@@ -1,5 +1,6 @@
 #pragma once
 
+#include "hp/meta/types.hpp"
 #include "hp/string/string.hpp"
 
 #include <meta>
@@ -18,8 +19,8 @@ namespace hp {
     } // namespace detail
 
     template <typename T>
-    consteval std::size_t id_of() {
-        return detail::hash_bytes(std::meta::display_string_of(^^T));
+    consteval std::size_t id_of() noexcept {
+        return detail::hash_bytes(hp::type_of<std::remove_cvref_t<T>>());
     }
 
     template <typename T>
@@ -27,7 +28,11 @@ namespace hp {
             hp::str::to_string(t);
         }
     constexpr std::size_t id_of(const T &val) {
-        return detail::hash_bytes(hp::str::to_string(val));
+        if constexpr (std::convertible_to<const T &, std::string_view>) {
+            return detail::hash_bytes(std::string_view(val));
+        } else {
+            return detail::hash_bytes(hp::str::to_string(val));
+        }
     }
 
 } // namespace hp

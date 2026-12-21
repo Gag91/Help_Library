@@ -12,8 +12,8 @@ Includes: .
 For: file in test/*.cpp {
     Config: ${file} {
         Test: true
-        InputFiles: test/${file}
-        Output: build/${file}-test
+        InputFiles: ${file}
+        Output: build/${file}-test.exe
     }
 }
 

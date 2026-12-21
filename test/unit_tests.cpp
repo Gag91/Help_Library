@@ -7,7 +7,10 @@
 #include <utility>
 #include <vector>
 
+#include "hp/bigInt/bigint.hpp"
 #include "hp/help.hpp"
+
+using hp::BigInt;
 
 void test_math() {
     assert(hp::factorial(5) == 120);
